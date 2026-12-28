@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Заря · Архив БК</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111719;color:#ece9d9;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94vw,1024px,91vh);margin:2vh auto 28px}
+header,nav,footer{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+header{margin-bottom:12px}
+h1{font-size:23px;margin:0 auto 0 0;letter-spacing:.08em}
+header span,#status{font:15px/1.5 monospace;color:#8ce4d8}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#000;image-rendering:pixelated;border:1px solid #465052}
+canvas:focus{outline:none;border-color:#76a29f}
+nav{margin:12px 0}
+#status{margin-right:auto}
+button{color:inherit;border:1px solid #697675;background:#20292d;border-radius:4px;padding:8px 11px;font:inherit;cursor:pointer}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover,button:focus-visible{color:#111719;background:#b2ede4}
+p,footer{color:#bec6bf;font-size:14px}
+footer{padding-top:12px;border-top:1px solid #384345}
+a{color:#96ded7}
+@media(max-width:700px){#status{flex-basis:100%}button{font-size:14px}nav{gap:7px}}
+</style>
+<script defer src="https://bk.pdp-11.net/emulator/src/core/cpu/constants.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/system/SystemROMs.js?v=20261208_1"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/system/AzbkROMs.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/video/AzbkVideo.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/timer/SpeedController.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/timer/CPUTimer.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/sound/AY8910.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/sound/Menestrel.js?v=20261208_2"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/sound/SoundRenderer.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/input/Joystick.js?v=20261002_1"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/input/KeyDefinitions.js?v=20260928_5"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/input/KeyMapper.js?v=20260928_4"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/input/Keyboard.js?v=20260928_3"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/core/memory/SystemRegisters.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/core/cpu/K1801VM1.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/core/disassembler/Disassembler.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/controllers/FDDController.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/controllers/FloppyDisk.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/controllers/SmkMemoryManager.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/controllers/SmkIdeController.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/sound/AzbkSound.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/controllers/AzbkBlitter.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/peripherals/controllers/AzbkController.js"></script>
+<script defer src="https://bk.pdp-11.net/emulator/src/system/BKSystem.js?v=20261208_3"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<main>
+<header><h1>ЗАРЯ</h1><span>БК-0011М · СМК-512 · 2×AY</span><span id="mode"></span></header>
+<canvas id="screen" width="512" height="256" tabindex="0" aria-label="Экран БК. Управление с клавиатуры"></canvas>
+<nav aria-label="Управление БК">
+<span id="status">Подключается Архив БК…</span>
+<button id="audio" aria-pressed="false" disabled>Включить звук</button>
+<button id="pause" disabled>Пауза</button>
+<button id="save" disabled>Скачать диск</button>
+<button id="load" disabled>Открыть диск</button>
+<input id="disk" type="file" accept=".hdd" hidden>
+</nav>
+<div id="disk-error" role="alert"></div>
+<p>В меню используйте ←, → и Ввод. Esc — СТОП. На рынке сохраните пилота клавишей S и скачайте диск. В следующий раз откройте его в той же версии «Зари». При открытии диска БК перезапустится.</p>
+<footer>
+<a href="https://bk.pdp-11.net/emulator/bk-emulator.html">Архив БК</a>
+<span>Эмулятор Ивана Калининского</span>
+<a href="https://github.com/kalininskiy/bk-catalog/tree/main/emulator">Исходники ядра</a>
+<a href="https://github.com/kalininskiy/bk-catalog/blob/main/LICENSE">GPLv3</a>
+<a href="player.js">Код запуска</a>
+<a href="prepare.py" download>Сборка</a>
+</footer>
+</main>
+</body></html>

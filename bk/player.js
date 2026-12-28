@@ -1,0 +1,219 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Обвязка сайта «Зари» для открытого ядра Архива БК Ивана Калининского.
+// Эти имена используются скриптами ядра, загружаемыми с bk.pdp-11.net.
+var base, cpu, fdc, bkkeys, keymap, soundOn = 0;
+var joyMapper = {translateKey: () => false};
+
+(() => {
+  const ui = id => document.getElementById(id);
+  const canvas = ui('screen'), context = canvas.getContext('2d');
+  const mode = new URLSearchParams(location.search).get('mode') === 'mono' ? 'mono' : 'color';
+  const label = mode === 'mono' ? 'Моно' : 'Цвет';
+  const message = text => { ui('status').textContent = text; };
+  const error = reason => {
+    console.error(reason);
+    message('Не удалось запустить БК. Проверьте доступ к bk.pdp-11.net и обновите страницу.');
+  };
+  ui('mode').textContent = label;
+  let frames = 0, running = false, paused = false, held = null;
+  let nextTime = 0, audio = false;
+  let original;
+  const auto = new Map([[555, 27], [569, 27], [583, 10]]);
+
+  function sound(on) {
+    if (!base) return;
+    if (on && !base.srend.getAudioContext()) {
+      base.srend.cycles = cpu.Cycles;
+      base.srend.On = false;
+      base.sounds(true, true, false, false, true);
+      base.soundClear();
+    }
+    const ctx = base.srend.getAudioContext();
+    if (!ctx) return;
+    if (on) ctx.resume().catch(console.warn);
+    audio = on;
+    base.setVolume(on && !paused ? 0.15 : 0);
+    ui('audio').textContent = on ? 'Выключить звук' : 'Включить звук';
+    ui('audio').setAttribute('aria-pressed', String(on));
+  }
+
+  function release() {
+    if (!held) return;
+    keymap.keyRelease(held);
+    held = null;
+    base.keyboard_setKeyDown(false);
+  }
+
+  function keydown(e) {
+    if (!running || paused || e.metaKey || e.target.closest('button,a,input')) return;
+    if (e.key === 'Tab' || e.key === 'F5' || e.key === 'F12') return;
+    e.preventDefault();
+    if (e.repeat) return;
+    keymap.keyHit(e);
+    const code = keymap.pollKey(), events = keymap.pollEvents();
+    if (events & 1) cpu.nmi();
+    else if (events & 2) base.cycleVideomodes();
+    else if (code >= 0 && code < 256) base.keyboard_punch(code);
+    held = e;
+  }
+  window.addEventListener('keydown', keydown);
+  window.addEventListener('keyup', e => {
+    if (held && e.code === held.code) release();
+  });
+  window.addEventListener('blur', release);
+  ui('audio').onclick = () => { sound(!audio); canvas.focus(); };
+  ui('pause').onclick = () => {
+    paused = !paused;
+    release();
+    nextTime = performance.now();
+    ui('pause').textContent = paused ? 'Продолжить' : 'Пауза';
+    if (audio) base.setVolume(paused ? 0 : 0.15);
+    canvas.focus();
+  };
+  ui('save').onclick = () => {
+    const blob = new Blob([base.smkIde.diskImage], {type:'application/octet-stream'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Zarya-' + mode + '.hdd';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    canvas.focus();
+  };
+
+  function matchesGame(disk) {
+    // У АльтПро байты тома C: инвертированы. В исходном каталоге МК-ДОС
+    // за последней записью лежит описание свободного места для сохранений.
+    const volume = 32 * 512;
+    const word = pos => (original[pos] | original[pos + 1] << 8) ^ 65535;
+    const count = volume + 0o30;
+    const tail = volume + 0o500 + word(count) * 24;
+    const first = volume + word(volume + 0o470) * 512;
+    const free = volume + word(tail + 16) * 512;
+    const same = (a, b) => disk.subarray(a, b).every((v, i) => original[a + i] === v);
+    // Сверяем загрузчик, исходный каталог (включая позицию EXE) и весь код
+    // с ресурсами. Меняться могут счётчики, новые записи и их данные.
+    return same(0, count) && same(count + 4, tail) && same(first, free);
+  }
+  ui('load').onclick = () => ui('disk').click();
+  ui('disk').onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = '';
+    ui('load').disabled = true;
+    try {
+      if (file.size !== original.length) throw new Error('Нужен образ HDD размером 1,5 МиБ.');
+      const disk = new Uint8Array(await file.arrayBuffer());
+      if (!matchesGame(disk)) throw new Error('Выберите диск этой сборки «Зари» (' + label + ').');
+      ui('disk-error').textContent = '';
+      boot(disk);
+    } catch (reason) {
+      ui('disk-error').textContent = reason.message;
+    } finally {
+      ui('load').disabled = false;
+      canvas.focus();
+    }
+  };
+
+  function frame() {
+    // Оба диска открываются в C:. Из DOS пропускаем DATA и выбираем ZARYA.EXE.
+    if (!running) {
+      if (auto.has(frames)) base.keyboard_punch(auto.get(frames));
+      if (auto.has(frames - 3)) base.keyboard_setKeyDown(false);
+    }
+    while (cpu.Cycles < base.nextIrqCycle) cpu.exec_insn();
+    base.endVideoFrame();
+    base.irq();
+    base.startVideoFrame(base.nextIrqCycle);
+    base.nextIrqCycle += base.getVsyncPeriod();
+    if (cpu.Cycles > 500000000) base.minimizeCycles();
+    frames++;
+  }
+
+  function tick(now) {
+    try {
+      if (!paused && !document.hidden) {
+        if (!running) {
+          // Ускоряем только начальную загрузку. Даём браузеру время показать кадры.
+          const until = performance.now() + 14;
+          do { frame(); } while (frames < 2039 && performance.now() < until);
+          if (frames >= 2039) {
+            running = true;
+            nextTime = performance.now();
+            if (audio) base.soundClear();
+            // На границе кадра процессор может находиться в обработчике IRQ.
+            message(base.readWORD(0o7704) === 1
+              ? 'БК-0011М · 4 МГц' : 'Ручное управление · проверьте экран БК');
+            ui('pause').disabled = ui('save').disabled = false;
+            canvas.focus({preventScroll:true});
+          } else {
+            const phase = frames < 555 ? 'МК-ДОС' : 'Загружается «Заря»';
+            message(phase + ' · ' + Math.floor(100 * frames / 2039) + '%');
+          }
+        } else {
+          nextTime = Math.max(nextTime, now - 60);
+          while (now >= nextTime) {
+            frame();
+            nextTime += base.getVsyncPeriod() / 4000;
+          }
+        }
+        context.putImageData(base.getFramebufferImageData(), 0, 0);
+      }
+      requestAnimationFrame(tick);
+    } catch (reason) { error(reason); }
+  }
+
+  function boot(disk) {
+    // При смене диска цикл tick остаётся один. Машину создаём заново.
+    release();
+    const previous = base?.srend.getAudioContext();
+    if (previous) {
+      base.setVolume(0);
+      previous.close().catch(console.warn);
+    }
+    soundOn = frames = 0;
+    audio = paused = running = false;
+    ui('audio').textContent = 'Включить звук';
+    ui('audio').setAttribute('aria-pressed', 'false');
+    ui('pause').textContent = 'Пауза';
+    ui('pause').disabled = ui('save').disabled = true;
+    try {
+      base = new BaseBK001x();
+      cpu = new K1801VM1();
+      fdc = new FDDController();
+      bkkeys = new BKkeys();
+      keymap = new KeyMapper();
+      base.configurePlatform('SMK11');
+      base.setVideoMode(mode === 'mono' ? 0 : 2);
+      const ide = base.smkIde;
+      ide.attachImage('Zarya.hds', disk);
+      // СМК v2.05 пишет CLR и MOV #6 словом по нечётному адресу.
+      // Старый контроллер смотрит на старший байт. Пришлем оба одинаковыми.
+      const write = ide.writeWord;
+      ide.writeWord = function(address, value) {
+        if (address === 0o177743) value = (value & 255) * 257;
+        return write.call(this, address, value);
+      };
+      cpu.reset();
+      // Первый IRQ не должен накопиться до установки его вектора в МК-ДОС.
+      base.writeWord(0o177662, 0o40000);
+      BK_speed.mhz = 4000000;
+      const synth = base.getSynth();
+      // Без On ядро пропускает записи в регистры AY. Сам AudioContext
+      // создаём только по нажатию кнопки, когда браузер разрешит звук.
+      base.srend.On = true;
+      synth.On = synth.mixed = true;
+      synth.enableTurboSound(true);
+      ui('audio').disabled = false;
+    } catch (reason) { error(reason); }
+  }
+  window.zaryaBoot = function(encoded) {
+    original = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+    boot(original.slice());
+    ui('load').disabled = false;
+    requestAnimationFrame(tick);
+  };
+  const diskScript = document.createElement('script');
+  diskScript.src = mode + '.js';
+  diskScript.onerror = () => error('Нет файла ' + mode + '.js');
+  document.head.appendChild(diskScript);
+})();
