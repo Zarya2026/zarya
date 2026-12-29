@@ -200,12 +200,16 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
  window.addEventListener('pagehide',suspend)
  panel.addEventListener('keydown',e=>{
-  if((e.target!==scene&&e.target.tagName!=='BUTTON')||e.altKey||e.ctrlKey||e.metaKey)return
-  if(e.code==='KeyX'&&pos.spin){
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  const steering=e.target===scene||e.target.tagName==='BUTTON'
+  // Keep arrows and Space native when a checkbox or slider has focus.
+  const adjust=!e.shiftKey&&(e.target===spin||e.target.type==='range')
+  if(e.code==='KeyX'&&pos.spin&&(steering||adjust)){
    e.preventDefault()
    steer({spin:false})
    return
   }
+  if(!steering)return
   if(e.key===' '&&e.target===scene){
    e.preventDefault()
    if(!e.repeat)toggle()
