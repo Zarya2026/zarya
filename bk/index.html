@@ -9,6 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#111719;color:#ece9d9;font:16px/1.5 system-ui,sans-serif}
 main{width:min(94vw,1024px,91vh);margin:2vh auto 28px}
+main:has(#keyboard:not([hidden])){width:min(94vw,1024px,max(360px,calc(84svh - 110px)))}
 header,nav,footer{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 header{margin-bottom:12px}
 h1{font-size:23px;margin:0 auto 0 0;letter-spacing:.08em}
@@ -17,6 +18,9 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#000;ima
 canvas:focus{outline:none;border-color:#76a29f}
 nav{margin:12px 0}
 #status{margin-right:auto}
+#keyboard{margin-top:10px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#keyboard img{display:block;width:100%;height:auto;pointer-events:none}
+#pressed{position:absolute;background:#58efe481;border:1px solid #00e9d8;border-radius:4px;pointer-events:none}
 button{color:inherit;border:1px solid #697675;background:#20292d;border-radius:4px;padding:8px 11px;font:inherit;cursor:pointer}
 button:disabled{opacity:.52;cursor:default}
 button:not(:disabled):hover,button:focus-visible{color:#111719;background:#b2ede4}
@@ -24,6 +28,14 @@ p,footer{color:#bec6bf;font-size:14px}
 footer{padding-top:12px;border-top:1px solid #384345}
 a{color:#96ded7}
 @media(max-width:700px){#status{flex-basis:100%}button{font-size:14px}nav{gap:7px}}
+@media(max-height:520px) and (min-aspect-ratio:3/2){
+ main:has(#keyboard:not([hidden])){display:grid;grid-template-columns:84svh 1fr;grid-template-rows:auto 1fr auto;column-gap:16px;width:min(96vw,calc(84svh + 380px))}
+ header{grid-area:1/2;align-self:start}
+ nav{grid-area:2/2/4/3;align-self:start;gap:6px;margin:0}
+ canvas{grid-area:1/1/3/2}
+ #keyboard{grid-area:3/1;margin-top:1svh}
+ #disk-error,p,footer{grid-column:1/-1}
+}
 </style>
 <script defer src="https://bk.pdp-11.net/emulator/src/core/cpu/constants.js"></script>
 <script defer src="https://bk.pdp-11.net/emulator/src/system/SystemROMs.js?v=20261208_1"></script>
@@ -55,8 +67,13 @@ a{color:#96ded7}
 <main>
 <header><h1>ЗАРЯ</h1><span>БК-0011М · СМК-512 · 2×AY</span><span id="mode"></span></header>
 <canvas id="screen" width="512" height="256" tabindex="0" aria-label="Экран БК. Управление с клавиатуры"></canvas>
+<div id="keyboard">
+<img src="https://bk.pdp-11.net/emulator/content/Bk0011m_kbd_compact.svg" width="290584" height="112676" draggable="false" alt="Экранная клавиатура БК-0011М">
+<span id="pressed" hidden></span>
+</div>
 <nav aria-label="Управление БК">
 <span id="status">Подключается Архив БК…</span>
+<button id="toggle-keys" aria-controls="keyboard" aria-expanded="true">Скрыть клавиатуру</button>
 <button id="audio" aria-pressed="false" disabled>Включить звук</button>
 <button id="pause" disabled>Пауза</button>
 <button id="save" disabled>Скачать диск</button>

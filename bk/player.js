@@ -37,18 +37,55 @@ var joyMapper = {translateKey: () => false};
     ui('audio').setAttribute('aria-pressed', String(on));
   }
 
+  const keyboard = ui('keyboard'), pressed = ui('pressed');
+  let pointer = null;
   function release() {
-    if (!held) return;
-    keymap.keyRelease(held);
+    if (!held && pointer === null) return;
+    if (held) keymap.keyRelease(held);
     held = null;
+    pointer = null;
+    pressed.hidden = true;
     base.keyboard_setKeyDown(false);
   }
+
+  // BKkeys сам обрабатывает регистры и СТОП. Для остальных клавиш
+  // он вызывает pushKey с готовым кодом БК, в том числе для РУС и ЛАТ.
+  window.pushKey = code => base.keyboard_punch(code);
+  keyboard.addEventListener('pointerdown', e => {
+    if (!running || paused || e.button !== 0 || pointer !== null) return;
+    e.preventDefault();
+    const box = keyboard.getBoundingClientRect(), vb = bkkeys.vkbViewBox;
+    const key = {X:(e.clientX - box.left) * vb.w / box.width,
+                 Y:(e.clientY - box.top) * vb.h / box.height};
+    if (held) release();
+    if (!bkkeys.kbpressed(key)) return;
+    pointer = e.pointerId;
+    keyboard.setPointerCapture(pointer);
+    Object.assign(pressed.style, {
+      left: key.X0 * 100 / vb.w + '%', top: key.Y0 * 100 / vb.h + '%',
+      width: (key.X2-key.X0) * 100 / vb.w + '%', height: (key.Y2-key.Y0) * 100 / vb.h + '%'
+    });
+    pressed.hidden = false;
+    canvas.focus({preventScroll:true});
+  });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    keyboard.addEventListener(event, e => { if (pointer === e.pointerId) release(); });
+  }
+  ui('toggle-keys').onclick = () => {
+    release();
+    keyboard.hidden = !keyboard.hidden;
+    ui('toggle-keys').setAttribute('aria-expanded', String(!keyboard.hidden));
+    ui('toggle-keys').textContent = keyboard.hidden ? 'Показать клавиатуру' : 'Скрыть клавиатуру';
+    canvas.focus({preventScroll:true});
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 
   function keydown(e) {
     if (!running || paused || e.metaKey || e.target.closest('button,a,input')) return;
     if (e.key === 'Tab' || e.key === 'F5' || e.key === 'F12') return;
     e.preventDefault();
     if (e.repeat) return;
+    if (pointer !== null) release();
     keymap.keyHit(e);
     const code = keymap.pollKey(), events = keymap.pollEvents();
     if (events & 1) cpu.nmi();
