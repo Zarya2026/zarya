@@ -829,6 +829,9 @@ body :is(h1,h2,h3,h4,h5,h6) :where(*) {
 .renderWindows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em 1.2em;font-size:.92em;line-height:1.35}
 .renderWindows b{display:block;color:var(--ink);margin-bottom:4px}
 @media(max-width:540px){.renderWindows{grid-template-columns:1fr}}
+.laveTest .scaleShots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1em 0}
+.scaleShots figure{margin:0}.scaleShots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:fill;image-rendering:pixelated}
+@media(max-width:680px){.laveTest .scaleShots{grid-template-columns:minmax(0,360px);justify-content:center}}
 .laveTest video{display:block;width:100%;aspect-ratio:3104/864;background:#091926}
 .laveTest video.passFour{aspect-ratio:2096/1712}
 .singleFilms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.singleFilms figure{min-width:0;margin:0}.singleFilms video{aspect-ratio:4/3}
