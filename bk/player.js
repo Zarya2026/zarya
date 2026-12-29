@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Обвязка сайта «Зари» для открытого ядра Архива БК Ивана Калининского.
+// Страница «Зари» использует открытое ядро эмулятора БК от VDM.
 // Эти имена используются скриптами ядра, загружаемыми с bk.pdp-11.net.
 var base, cpu, fdc, bkkeys, keymap, soundOn = 0;
 var joyMapper = {translateKey: () => false};
@@ -17,7 +17,7 @@ var joyMapper = {translateKey: () => false};
   ui('mode').textContent = label;
   let frames = 0, running = false, paused = false, held = null;
   let nextTime = 0, audio = false;
-  let original;
+  const diskBytes = 24 * 4 * 32 * 512;
   const auto = new Map([[555, 27], [569, 27], [583, 10]]);
 
   function sound(on) {
@@ -117,19 +117,30 @@ var joyMapper = {translateKey: () => false};
     canvas.focus();
   };
 
-  function matchesGame(disk) {
-    // У АльтПро байты тома C: инвертированы. В исходном каталоге МК-ДОС
-    // за последней записью лежит описание свободного места для сохранений.
+  function diskMode(disk) {
+    // У АльтПро слова таблицы идут в обратном порядке, байты инвертированы.
+    const word = pos => (disk[pos] | disk[pos + 1] << 8) ^ 65535;
+    const geometry = [24, 4, 32, 513, 1, 3040];
+    if (geometry.some((n, i) => word(4094 - i * 2) !== n)) return null;
     const volume = 32 * 512;
-    const word = pos => (original[pos] | original[pos + 1] << 8) ^ 65535;
-    const count = volume + 0o30;
-    const tail = volume + 0o500 + word(count) * 24;
-    const first = volume + word(volume + 0o470) * 512;
-    const free = volume + word(tail + 16) * 512;
-    const same = (a, b) => disk.subarray(a, b).every((v, i) => original[a + i] === v);
-    // Сверяем загрузчик, исходный каталог (включая позицию EXE) и весь код
-    // с ресурсами. Меняться могут счётчики, новые записи и их данные.
-    return same(0, count) && same(count + 4, tail) && same(first, free);
+    if (word(volume + 0o400) !== 0o123456 || word(volume + 310) !== 3040) return null;
+    const count = word(volume + 24);
+    if (320 + (count + 1) * 24 > 0o10600) return null;
+
+    // Автозапуск выбирает третий пункт корня. В разных выпусках файлы
+    // игры меняли длину и положение. Продолжаем с диска самого игрока.
+    const root = [], data = new Set();
+    for (let i = 0; i < count; i++) {
+      const pos = volume + 320 + i * 24;
+      const folder = disk[pos + 1] ^ 255;
+      if (folder !== 0 && folder !== 2) continue;
+      const name = String.fromCharCode(...disk.slice(pos + 2, pos + 16).map(b => b ^ 255)).trimEnd();
+      if (folder === 0) root.push(name);
+      else data.add(name);
+    }
+    if (root[0] !== '\x7fDOS' || root[1] !== '\x7fDATA' || root[2] !== 'ZARYA.EXE'
+        || !data.has('ZARYA.A00')) return null;
+    return data.has('ZARYA.C05') ? 'mono' : 'color';
   }
   ui('load').onclick = () => ui('disk').click();
   ui('disk').onchange = async e => {
@@ -138,9 +149,14 @@ var joyMapper = {translateKey: () => false};
     e.target.value = '';
     ui('load').disabled = true;
     try {
-      if (file.size !== original.length) throw new Error('Нужен образ HDD размером 1,5 МиБ.');
+      if (file.size !== diskBytes) throw new Error('Нужен образ HDD размером 1,5 МиБ.');
       const disk = new Uint8Array(await file.arrayBuffer());
-      if (!matchesGame(disk)) throw new Error('Выберите диск этой сборки «Зари» (' + label + ').');
+      const savedMode = diskMode(disk);
+      if (!savedMode) throw new Error('Не удалось найти «Зарю» на диске. Выберите HDD с игрой.');
+      if (savedMode !== mode) {
+        const choice = savedMode === 'mono' ? 'моно' : 'цвет';
+        throw new Error('Выберите «Играть · ' + choice + '» и откройте этот диск ещё раз.');
+      }
       ui('disk-error').textContent = '';
       boot(disk);
     } catch (reason) {
@@ -244,8 +260,7 @@ var joyMapper = {translateKey: () => false};
     } catch (reason) { error(reason); }
   }
   window.zaryaBoot = function(encoded) {
-    original = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
-    boot(original.slice());
+    boot(Uint8Array.from(atob(encoded), c => c.charCodeAt(0)));
     ui('load').disabled = false;
     requestAnimationFrame(tick);
   };
