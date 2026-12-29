@@ -227,7 +227,7 @@ const guide={
 station:["На станции",7,"<b>Рынок [1]</b> · Стрелками [↑] и [↓] выберите товар. Нажмите [→], чтобы купить единицу товара, или [←], чтобы продать.","<b>Заправка и магазин [2]</b> · Выберите топливо и нажмите [ВВОД]. [Пробел] переключает местный ассортимент и полный каталог.","<b>Мастерская [2] [2]</b> · С рынка дважды нажмите [2]. В карточке корабля видны износ и поломки. Полный ремонт по [R] стоит 50 Cr.","<b>Верфь [2] [2] [2]</b> · На главной орбитальной станции или планетной базе трижды нажмите [2] с рынка. После обмена заправьте новый корабль.","<b>Заказы и почта [3]</b> · С рынка первое нажатие открывает доску, второе — журнал. Выберите письмо или поручение и нажмите [ВВОД].","<b>Перед вылетом</b> · Проверьте курс на карте соседей [4]. Вернитесь на рынок [1] и нажмите [S]. Когда появится «Пилот записан», нажмите [L] для старта."],
 space:["В полёте",4,"<b>Управление</b> · Включите вид вперёд [1]. Стрелками [←] и [→] задайте крен, клавишами [↑] и [↓] поднимите или опустите нос. Чтобы остановить вращение, нажмите [X].","<b>Скорость</b> · [E] прибавляет газ, [Q] сбавляет. Вдали от других кораблей и планет удерживайте [J] для разгона. При сближении разгон отключится.","<b>Прыжок</b> · Откройте карту [M] и выберите звезду стрелками. [ВВОД] — прыжок, [КТ] — отмена. Для перехода в другую галактику нужен межгалактический привод. Его включают клавишей [G].","<b>У станции</b> · Проверьте, что у компаса стоит СТ. Подведите сплошную точку к центру круга. Когда увидите станцию, сбавьте ход. Если установлен автопилот, нажмите [D]."],
 land:["При посадке","bend","<b>С орбиты</b> · Включите вид вперёд [1] и держите планету в центре прицела. Когда вместо радара появится карта долины, нажмите [D], если на корабле установлен автопилот.","<b>В долине</b> · Стрелки [←] и [→] смещают корабль вбок, [↑] и [↓] меняют высоту. Начинайте поворот до изгиба долины. Чтобы остановить снос, отпустите стрелку. Если проскочили линию маршрута, коротко нажмите противоположную.","<b>Над площадкой</b> · Два поперечных штриха на карте отмечают ближний край площадки. По команде «Q ТОРМОЗИ» удерживайте [Q] до «ОТПУСТИ Q». Если не успеваете выровняться, нажмите [R] для второго круга.","<b>Перед касанием</b> · Скорость вперёд (СК) — до 64, боковой снос (БС) — до 15 в любую сторону, снижение (ВС) — до 20. После посадки закройте экран прибытия клавишей [ВВОД]."],
-install:["Установка и запуск",null,"В цвете (256 × 256) можно выбрать каркас или заливку граней. В чёрно-белой версии (512 × 256) корабли каркасные, лучше видны мелкие детали. Корабли и задания в обеих версиях одни и те же. <button class=\"jump\" data-read=\"comparison\">Сравнить один и тот же пролёт →</button>","По ссылке в браузере каждый раз открывается чистый диск. Перед выходом нажмите на рынке [S], дождитесь сообщения «Пилот записан» и сохраните копию диска.","<section><details class=\"guideMore\" id=\"bk-hardware\"><summary>БК-0011М с СМК-512</summary><p>Под каждый IMG нужен отдельный свободный логический диск на винчестере или карте памяти. Размер образа — 3040 секторов по 512 байт. Например, на C оставьте систему и свои файлы, на D запишите цветную версию, на E — чёрно-белую. <b>Запись IMG заменит всё содержимое выбранного диска.</b></p><p>В MicroCommander нажмите [ШАГ], букву диска и [ВВОД]. Выберите <b>ZARYA.EXE</b> и нажмите [ВВОД]. Игра запишет пилота и настройки на тот же диск.</p><p>Для одного AY и TurboSound образ общий. На втором AY звучат дополнительные партии.</p><p>Памятка с клавишами есть на каждом диске. В MicroCommander выделите <b>README.TXT</b> и нажмите [АР2]+[3]. Стрелки вверх и вниз прокручивают текст, [КТ] возвращает в каталог.</p></details></section>","<section><details class=\"guideMore\" id=\"bkemu\"><summary>BKEmu для Windows</summary><p>В <a href=\"https://gid.pdp-11.net/downloads.html\" target=\"_blank\" rel=\"noopener noreferrer\">эмуляторе gid</a> выберите БК-0011М с СМК-512. Откройте «Опции» → «Настройки эмулятора» → «Приводы и параметры». В поле <b>HDD0</b> укажите скачанный файл <b>.hdi</b> (1,5 МиБ). Оставьте приводы A и B пустыми.</p><p>После перезапуска БК в левой панели МК-ДОС откроется диск C. Стрелками выберите <b>ZARYA.EXE</b> и нажмите [ВВОД]. <a href=\"https://gid.pdp-11.net/emu_docv4.html\" target=\"_blank\" rel=\"noopener noreferrer\">Руководство BKEmu</a></p></details></section>","<section><details class=\"guideMore\" id=\"ecat3\"><summary>eCat3 в браузере и на компьютере</summary><p><b>В браузере.</b> Если в <a href=\"https://ecat.emuverse.ru/\" target=\"_blank\" rel=\"noopener noreferrer\">eCat3</a> нет звука, щёлкните по экрану эмулятора. Если скачали пакет, выберите «Открыть файл» и укажите <b>.ext.zip</b> без распаковки.</p><p><b>На компьютере.</b> В <a href=\"https://github.com/Ptr314/ecat3/releases\" target=\"_blank\" rel=\"noopener noreferrer\">eCat3</a> выберите БК-0011М с СМК-512. Подключите <b>Zarya-color.hdi</b> или <b>Zarya-mono.hdi</b> как жёсткий диск IDE. Для первой версии включите цветной экран, для второй — чёрно-белый. Для музыки на двух AY выберите <b>2xAY TurboSound</b>.</p><p>Оставьте дисководы A и B пустыми и выполните холодный сброс. На левой панели МК-ДОС откроется диск C. Выберите <b>ZARYA.EXE</b> и нажмите [ВВОД].</p><p>Чтобы сохранить пилота, разрешите запись на диск и отключите режим временных изменений. В следующий раз подключите свою копию диска.</p></details></section>","<section><details class=\"guideMore\" id=\"archive-bk\"><summary>«Архив БК» в браузере</summary><p>Выберите «Играть · цвет» или «Играть · моно». Для загрузки эмулятора нужен интернет. Для музыки нажмите «Включить звук». В меню выбирайте стрелками [←] [→], подтверждайте клавишей [ВВОД].</p><p>На рынке нажмите [S], дождитесь сообщения «Пилот записан» и нажмите «Скачать диск». В следующий раз запустите ту же версию, нажмите «Открыть диск» и укажите свою копию.</p></details></section>","<section><details class=\"guideMore\" id=\"transfer\"><summary>Как перенести пилота и настройки</summary><p>Сохранения подходят и к цветной, и к чёрно-белой версии. Перед обновлением нажмите на рынке [S], дождитесь сообщения «Пилот записан» и сохраните копию старого диска.</p><p>В МК-ДОС скопируйте из корня старого диска в корень нового оба файла пилота. Для первого это <b>PILOT1.A</b> и <b>PILOT1.B</b>, для второго — <b>PILOT2.A</b> и <b>PILOT2.B</b>, для третьего — <b>PILOT3.A</b> и <b>PILOT3.B</b>.</p><p>Игра обновляет две полные записи по очереди. При сбое остаётся предыдущая. По расширению файла нельзя определить, какая запись свежее. Если файл один, перенесите его.</p><p>В <b>ZARYA.CFG</b> хранятся общие настройки звука, автосохранения, клавиатуры и джойстика. Скопируйте его, если хотите сохранить и настройки.</p><p>На одном винчестере откройте оба логических диска на разных панелях MicroCommander. Если одновременно подключить их нельзя, перенесите файлы через дискету МК-ДОС.</p><p>Запустите игру с нового диска, выберите «Продолжить» и проверьте счёт и груз пилота.</p></details></section>"],
+install:["Установка и запуск",null,"<section><details class=\"guideMore\" id=\"screens\"><summary>Чем отличаются цветная и чёрно-белая версии</summary><p>В цветной версии (256 × 256) можно выбрать заливку граней или каркас. В чёрно-белой (512 × 256) корабли всегда каркасные. По горизонтали вдвое больше точек, поэтому лучше видны мелкие детали. Сохранения подходят к обеим версиям.</p><p>В <button data-read=\"comparison\" data-topic=\"comparison#flyby\">ролике с пролётом двух кораблей</button> все три режима «Зари» показаны рядом с Elite Legend на ZX Spectrum.</p></details></section>","<section><details class=\"guideMore\" id=\"resume\"><summary>Как сохранить и продолжить игру в эмуляторе</summary><p>На рынке нажмите [S] и дождитесь сообщения «Пилот записан».</p><p><b>В браузере</b> кнопка «Играть» каждый раз открывает чистый диск. Перед закрытием вкладки скачайте диск с пилотом. В следующий раз выберите тот же режим экрана и откройте свой диск.</p><p><b>Эмулятор БК от VDM.</b> Для сохранения нажмите «Скачать диск». Для загрузки нажмите «Открыть диск» и выберите скачанный файл HDD.</p><p><b>eCat3.</b> На панели HDD нажмите «Сохранить». Чтобы открыть свой диск, на той же панели нажмите «Загрузить», выберите файл HDD и нажмите «Питание». Если откроется МК-ДОС, запустите <b>ZARYA.EXE</b>.</p><p>Если у вас пакет с пилотами <b>.ext.zip</b>, <a href=\"https://ecat.emuverse.ru/?machine=BK-0011M-smk512&amp;lang=ru&amp;kbd=1&amp;kbdscale=auto\" target=\"_blank\" rel=\"noopener noreferrer\">откройте eCat3</a> и щёлкните по экрану БК. Нажмите «Загрузить файл» и выберите пакет без распаковки.</p><p><b>В настольном эмуляторе</b> оставьте подключённым тот же файл HDI. Убедитесь, что запись на диск разрешена.</p><p>В главном меню выберите «Продолжить», найдите своё имя и нажмите [ВВОД].</p></details></section>","<section><details class=\"guideMore\" id=\"bk-hardware\"><summary>Как запустить игру на БК-0011М с СМК-512</summary><p>Под каждый IMG нужен отдельный свободный логический диск на винчестере или карте памяти. Размер образа — 3040 секторов по 512 байт. Например, на C оставьте систему и свои файлы, на D запишите цветную версию, на E — чёрно-белую. <b>Запись IMG заменит всё содержимое выбранного диска.</b></p><p>В MicroCommander нажмите [ШАГ], букву диска и [ВВОД]. Выберите <b>ZARYA.EXE</b> и нажмите [ВВОД].</p><p>Чтобы записать пилота, на рынке нажмите [S] и дождитесь сообщения «Пилот записан». В следующий раз запустите игру с того же логического диска и выберите «Продолжить».</p><p>Для одного AY и TurboSound образ общий. На втором AY звучат дополнительные партии.</p><p>Памятка с клавишами есть на каждом диске. В MicroCommander выделите <b>README.TXT</b> и нажмите [АР2]+[3]. Стрелки вверх и вниз прокручивают текст, [КТ] возвращает в каталог.</p></details></section>","<section><details class=\"guideMore\" id=\"bkemu\"><summary>BKEmu для Windows</summary><p>В <a href=\"https://gid.pdp-11.net/downloads.html\" target=\"_blank\" rel=\"noopener noreferrer\">эмуляторе gid</a> выберите БК-0011М с СМК-512. Откройте «Опции» → «Настройки эмулятора» → «Приводы и параметры». В поле <b>HDD0</b> укажите скачанный файл <b>.hdi</b> (1,5 МиБ). Оставьте приводы A и B пустыми.</p><p>После перезапуска БК в левой панели МК-ДОС откроется диск C. Стрелками выберите <b>ZARYA.EXE</b> и нажмите [ВВОД]. <a href=\"https://gid.pdp-11.net/emu_docv4.html\" target=\"_blank\" rel=\"noopener noreferrer\">Руководство BKEmu</a></p></details></section>","<section><details class=\"guideMore\" id=\"ecat3\"><summary>eCat3 на компьютере</summary><p>В <a href=\"https://github.com/Ptr314/ecat3/releases\" target=\"_blank\" rel=\"noopener noreferrer\">eCat3</a> выберите БК-0011М с СМК-512. Подключите <b>Zarya-color.hdi</b> или <b>Zarya-mono.hdi</b> как жёсткий диск IDE. Для первой версии включите цветной экран, для второй — чёрно-белый. Для музыки на двух AY выберите <b>2xAY TurboSound</b>.</p><p>Оставьте дисководы A и B пустыми и выполните холодный сброс. На левой панели МК-ДОС откроется диск C. Выберите <b>ZARYA.EXE</b> и нажмите [ВВОД].</p><p>Разрешите запись на диск и отключите режим временных изменений.</p></details></section>","<section><details class=\"guideMore\" id=\"transfer\"><summary>Перенос сохранений и настроек в МК-ДОС</summary><p>В МК-ДОС скопируйте из корня старого диска в корень нового оба файла пилота. Для первого это <b>PILOT1.A</b> и <b>PILOT1.B</b>, для второго — <b>PILOT2.A</b> и <b>PILOT2.B</b>, для третьего — <b>PILOT3.A</b> и <b>PILOT3.B</b>.</p><p>Игра обновляет две полные записи по очереди. При сбое остаётся предыдущая. По расширению файла нельзя определить, какая запись свежее. Если файл один, перенесите его.</p><p>В <b>ZARYA.CFG</b> хранятся общие настройки звука, автосохранения, клавиатуры и джойстика. Скопируйте его, если хотите сохранить и настройки.</p><p>На одном винчестере откройте оба логических диска на разных панелях MicroCommander. Если одновременно подключить их нельзя, перенесите файлы через дискету МК-ДОС.</p><p>Запустите игру с нового диска, выберите «Продолжить» и проверьте счёт и груз пилота.</p></details></section>","<h3>Обновление игры</h3>","<section><details class=\"guideMore\" id=\"update-pilots\"><summary>Обновить образ игры с сохранением пилотов</summary><p>Выберите старый образ с пилотами. В браузере это файл HDD, в настольном эмуляторе — HDI. Вы получите новый образ «Зари» с вашими пилотами.</p></details></section>"],
 about:['О «Заре»',3,'«Заря 512» — космическая игра для БК-0011М с СМК-512. Путь пилота начинается на Lave. Можно брать заказы, торговать и исследовать другие системы.','Ориентирами при создании игры стали Elite Дэвида Брэбена и Иэна Белла и Elite Legend 128k от PLM (LW).','Автор «Зари» — Айдар Юльметов.<br>Версия игры — 7b4adf7e']
 }
 const chapters={trip:'Первый рейс',station:'На станции',space:'В полёте',land:'При посадке',cockpit:'Полётные приборы',valley:'Приборы посадки',layout:'Настройка клавиш',install:'Установка и запуск',about:'Об игре'}
@@ -898,9 +898,14 @@ function pauseClips(except){
  if(id==='about')copy.splice(0,copy.length,preface,'Автор «Зари» — Айдар Юльметов.')
  let bottom=''
  if(first)bottom='<div class="dialogfoot"><button class="btn ghost" '+(step===0?'disabled':'data-step="'+(step-1)+'"')+'>Назад</button><button class="btn hot" '+(step===trip.length-1?'data-finish':'data-step="'+(step+1)+'"')+'>'+(step===trip.length-1?'Завершить':'Дальше '+go)+'</button></div>'
- else {
+ else if(id==='install'){
+  const screens=copy.findIndex(section=>section.includes('id="screens"'))
+  if(screens>=0)copy[screens]+=jump('trip')
+  else bottom=jump('trip')
+  if(typeof installPanels==='function')installPanels(copy)
+ }else {
   const links={
-   install:['trip'],station:['freight','missions','exchange','gear'],
+   station:['freight','missions','exchange','gear'],
    trade:['maps'],freight:['stories'],stories:['station'],exchange:['fleet'],outfitting:['gear'],
    space:['maps','flying','radar','dock','cockpit','messages'],land:['touchdown','valley','messages'],
    flying:['cockpit'],radar:['cockpit'],combat:['cockpit'],dock:['gear','cockpit'],
@@ -1201,7 +1206,7 @@ const params=new URLSearchParams(location.search)
 tags.exchange+=' сменить корабль обменять корабль'
 tags.freight+=' доска заказов'
 tags.station+=' как заправиться'
-tags.install+=' скачать образы дисков hdi hdd img hds эмулятор gid bkemu windows ecat3 архив бк смк-512 бк-0011м мк-дос microcommander zarya.exe'
+tags.install+=' скачать образы дисков hdi hdd img hds эмулятор gid bkemu windows ecat3 эмулятор бк от vdm смк-512 бк-0011м мк-дос microcommander zarya.exe'
 tags.technical+=' zx0 распаковщик ассемблер листинги флаг n оптимизатор'
 tags.trip+=' с чего начать откуда начать'
 // Bookmarks to the former inline exercise should open the same example.
@@ -1367,6 +1372,12 @@ function launchLinks(short=false){
  // На Sites обычная ссылка для скачивания не передаёт заголовки из _headers.
  const dir=location.hostname==='zarya-pilot-guide.elegantdance16.chatgpt.site'?'ecat3':'games'
  const versions=[['color','Цвет'],['mono','Моно']]
+ function play(href,emulator,mode,label){
+  const link='<a href="'+href+'" target="_blank" rel="noopener noreferrer"'
+  if(short)return link+'>'+label+' ↗</a>'
+  const text='Играть · '+label.toLowerCase()
+  return link+' data-screen="'+mode+'" aria-label="'+text+' в '+emulator+'">'+text+' ↗</a>'
+ }
  function ecat(mode,label){
   const file=dir+'/zarya-'+mode+'.ext.zip'
   const emulator=new URL('https://ecat.emuverse.ru/')
@@ -1374,15 +1385,15 @@ function launchLinks(short=false){
   emulator.searchParams.set('lang','ru')
   emulator.searchParams.set('kbd','1')
   emulator.searchParams.set('kbdscale','auto')
-  return '<a href="'+emulator.href.replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
+  return play(emulator.href.replaceAll('&','&amp;'),'eCat3',mode,label)
  }
  if(short){
-  const disks='<a href="install.html">Скачать для БК →</a>'
+  const disks='<a href="install.html#download">Скачать для БК →</a>'
   const title=web?'Играть в eCat3':'eCat3 · версия с сайта'
   return disks+title+versions.map(([mode,label])=>ecat(mode,label)).join('')
  }
- function row(title,note,makeLink){
-  return '<div class="diskRow"><div>'+title+'<small>'+note+'</small></div>'+
+ function row(title,note,makeLink,id=''){
+  return '<div class="diskRow"'+(id?' id="'+id+'"':'')+'><div>'+title+'<small>'+note+'</small></div>'+
    versions.map(([mode,label])=>makeLink(mode,label)).join('')+'</div>'
  }
  const disk=ext=>(mode,label)=>{
@@ -1390,24 +1401,44 @@ function launchLinks(short=false){
   const file=name+'.'+(ext==='hds'?'hdd':ext)
   return '<a href="games/'+file+'" download="'+name+'.'+ext+'">'+label+' '+ext.toUpperCase()+' ↓</a>'
  }
- const archive=(mode,label)=>'<a href="bk/index.html?mode='+mode+'" target="_blank" rel="noopener noreferrer">Играть · '+label.toLowerCase()+' ↗</a>'
+ const archive=(mode,label)=>play('bk/index.html?mode='+mode,'эмуляторе БК от VDM',mode,label)
  const kit=(mode,label)=>'<a href="games/zarya-'+mode+'.ext.zip" download>'+label+' ZIP ↓</a>'
- return '<section class="gameDisks" aria-label="Запуск и скачивание">'+
-  row('Играть в браузере через «Архив БК»',web?'С экранной клавиатурой БК.':'Локальная сборка с экранной клавиатурой.',archive)+
-  row('Играть в браузере через eCat3',web?'С экранной клавиатурой БК.':'Опубликованная сборка с экранной клавиатурой.',ecat)+
-  row('Скачать для eCat3 или BKEmu (Windows)','Готовый жёсткий диск с МК-ДОС и игрой.',disk('hdi'))+
-  row('Скачать для БК-0011М с СМК-512 или АЗБК','Один логический диск на каждую версию. <strong>IMG не подходит для дисковода.</strong>',disk('img'))+
+ const browser='<section class="gameDisks webPlay" aria-label="Запуск в браузере">'+
+  '<p>Нажмите «Играть» у любого из двух эмуляторов. В новой вкладке откроется БК с экранной клавиатурой. Скачивать и настраивать ничего не нужно.</p>'+
+  '<div class="screenChoice" role="radiogroup" aria-label="Версия игры в браузере">'+
+  '<label><input type="radio" name="webScreen" value="color" checked> Цветная версия</label>'+
+  '<label><input type="radio" name="webScreen" value="mono"> Чёрно-белая версия</label></div>'+
+  row('Эмулятор БК от VDM',(web?'':'Локальная сборка. ')+'Для музыки нажмите «Включить звук».',archive,'archive-bk')+
+  row('eCat3',(web?'':'Опубликованная сборка. ')+'Если загрузка не началась, щёлкните по экрану БК.',ecat)+
+  '<p>Подождите, пока внизу экрана появится «Новая игра». Нажмите [ВВОД], наберите имя пилота и снова нажмите [ВВОД]. После вступления откроется рынок станции Lave.</p></section>'
+ const downloads='<section class="gameDisks" aria-label="Образы дисков">'+
+  row('Для eCat3 на компьютере и BKEmu под Windows','Образ жёсткого диска с МК-ДОС и игрой.',disk('hdi'))+
+  row('Для БК-0011М с СМК-512 или АЗБК','Образ одного логического диска. <strong>IMG не подходит для дисковода.</strong>',disk('img'))+
   '<details class="guideMore"><summary>Пакет eCat3 и другие форматы диска</summary>'+
   row('Пакет eCat3',web?'Диск с настройками и автозапуском. Открывайте без распаковки.':'Локальная сборка. Откройте ZIP в eCat3 без распаковки.',kit)+
   row('СМК-512','Полный диск без заголовка HDI.',disk('hdd'))+
-  row('Для «Архива БК»','Тот же диск с расширением HDS.',disk('hds'))+
+  row('Для эмулятора БК от VDM','Тот же диск с расширением HDS.',disk('hds'))+
   '</details></section>'
+ return {browser,downloads}
+}
+function installPanels(copy){
+ const {browser,downloads}=launchLinks()
+ const setup=copy.findIndex(section=>section.includes('id="bk-hardware"'))
+ const shared=copy.findIndex(section=>section.startsWith('<h3>'))
+ if(setup<1||shared<=setup)throw Error('Проверьте разделы страницы запуска')
+ const play=browser+copy.slice(0,setup).join('')
+ const files=downloads+copy.slice(setup,shared).join('')
+ copy.splice(0,shared,'<section class="installTabs">'+
+  '<div role="tablist" aria-label="Установка и запуск">'+
+  '<a role="tab" id="tab-play" aria-controls="panel-play" href="#play">Играть в браузере</a>'+
+  '<a role="tab" id="tab-download" aria-controls="panel-download" href="#download">Скачать игру</a></div>'+
+  '<div role="tabpanel" id="panel-play" aria-labelledby="tab-play">'+play+'</div>'+
+  '<div role="tabpanel" id="panel-download" aria-labelledby="tab-download">'+files+'</div></section>')
 }
 
 if(!page)document.querySelector('.hero .actions').insertAdjacentHTML('afterend','<div class="gameLinks">'+launchLinks(true)+'</div>')
 if(page==='install'){
- guide.install.splice(2,0,launchLinks())
- guide.install.push("<section><details class=\"guideMore\" id=\"updates\"><summary>Что изменилось в сборке от 29 декабря 2026 года</summary><ul>\n<li>Ускорена отрисовка планет в обоих режимах.</li>\n<li>У противников ограничен запас ракет. Сила огня растёт с рейтингом пилота.</li>\n<li>При ручной посадке рельеф сохраняет полную детализацию до касания.</li>\n<li>На орбитальных станциях появились новые слухи и объявления.</li>\n<li>Для повышения в ранге и для ряда заданий теперь нужно меньше очков. При загрузке прежнего пилота БК пересчитает ранг. Набранные очки сохранятся.</li>\n<li>Исправлены ошибки в меню, при открытии доски объявлений, посадке, взлёте, выполнении заданий и выдаче наград.</li>\n</ul></details></section>")
+ guide.install.push("<section><details class=\"guideMore\" id=\"updates\"><summary>Что изменилось в последней сборке от 29 декабря 2026 года</summary><ul>\n<li>Ускорена отрисовка планет в обоих режимах.</li>\n<li>У противников ограничен запас ракет. Сила огня растёт с рейтингом пилота.</li>\n<li>При ручной посадке рельеф сохраняет полную детализацию до касания.</li>\n<li>На орбитальных станциях стало больше слухов и объявлений.</li>\n<li>Для повышения в ранге и для ряда заданий теперь нужно меньше очков. При загрузке прежнего пилота БК пересчитает ранг. Набранные очки сохранятся.</li>\n<li>Исправлены ошибки, обнаруженные при тестировании.</li>\n</ul></details></section>")
 }
 
 markArea()
@@ -1418,13 +1449,34 @@ if(page){
   else openBook(page,routeStep)
  }
  if(page==='install'){
-  const showNote=()=>{
-   if(!location.hash)return
-   const note=document.getElementById(location.hash.slice(1))
+  const tabs=[...document.querySelectorAll('.installTabs [role="tab"]')]
+  for(const tab of tabs)tab.addEventListener('keydown',event=>{
+   const key=event.key
+   if(!['ArrowLeft','ArrowRight','Home','End',' '].includes(key))return
+   event.preventDefault()
+   const next=key==='Home'?tabs[0]:key==='End'?tabs.at(-1):key===' '?tab:tabs.find(t=>t!==tab)
+   next.focus()
+   next.click()
+  })
+  let selected='panel-play'
+  const showInstall=()=>{
+   const hash=location.hash
+   const note=hash?document.getElementById(hash.slice(1)):null
+   const owner=note?.closest('[role="tabpanel"]')
+   if(owner)selected=owner.id
+   else if(hash==='#download')selected='panel-download'
+   else if(!hash||hash==='#play')selected='panel-play'
+   for(const tab of tabs){
+    const id=tab.getAttribute('aria-controls')
+    const active=id===selected
+    tab.setAttribute('aria-selected',String(active))
+    tab.tabIndex=active?0:-1
+    document.getElementById(id).hidden=!active
+   }
    if(note?.matches('#article details.guideMore')){note.open=true;note.scrollIntoView()}
   }
-  showNote()
-  window.addEventListener('hashchange',showNote)
+  showInstall()
+  window.addEventListener('hashchange',showInstall)
  }
  if(['comparison','timings','drawing','terrain'].includes(page)){
   function openSection(){
