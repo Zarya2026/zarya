@@ -1446,7 +1446,7 @@ function installPanels(copy){
 
 if(!page)document.querySelector('.hero .actions').insertAdjacentHTML('afterend','<div class="gameLinks">'+launchLinks(true)+'</div>')
 if(page==='install'){
- guide.install.push("<section><details class=\"guideMore\" id=\"updates\"><summary>Что изменилось в последней сборке от 29 декабря 2026 года</summary><ul>\n<li>Убрали копирование крупных блоков данных через стек. При быстром вводе команд на станции стек мог выйти за отведённую ему область.</li>\n<li>При посадке часть кода диспетчера полёта затиралась. После взлёта другие корабли могли замереть. Диспетчер перенесли в другую область памяти.</li>\n</ul></details></section>")
+ guide.install.push("<section><details class=\"guideMore\" id=\"updates\"><summary>Что изменилось в последней сборке от 29 декабря 2026 года</summary><ul>\n<li>Исправлено зависание при открытии некоторых записей журнала клавишей [ВВОД].</li>\n<li>Вылетающий со станции корабль сохраняет курс и скорость, пока не выйдет из шлюза. Раньше он мог остановиться в шлюзе, если рядом ждал другой корабль.</li>\n</ul></details></section>")
 }
 
 markArea()
